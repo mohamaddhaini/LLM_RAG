@@ -1,0 +1,9 @@
+{
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "rule_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ]
+}

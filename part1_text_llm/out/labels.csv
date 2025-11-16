@@ -1,0 +1,366 @@
+filename,verdict,reasons,confidence
+23-123380-03 1,conforme,"[""metrics within expected range""]",0.9
+23-122747-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-121901-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-120382-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-125124-01 1,non_conforme,"[""insufficient rim contact""]",0.6
+23-126016-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-126214-14 1,conforme,"[""insufficient rim contact""]",0.6
+23-126742-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-125799-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-128441-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-127625-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-126199-13 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-129694-06 1,conforme,"[""insufficient rim contact""]",0.6
+23-128562-34 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-129131-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-129548-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-126264-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-130882-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-129146-01 1,non_conforme,"[""insufficient rim contact""]",0.6
+23-130525-12 1,conforme,"[""insufficient rim contact""]",0.6
+23-130217-42 1,conforme,"[""insufficient rim contact""]",0.6
+23-130522-50 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-131217-02 1,conforme,"[""insufficient rim contact""]",0.6
+23-130513-32 1,conforme,"[""insufficient rim contact""]",0.6
+23-131209-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-131209-20 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-133248-03 1,conforme,"[""insufficient rim contact""]",0.6
+23-133494-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-133395-58 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-133960-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-130450-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-131375-13 1,non_conforme,"[""insufficient rim contact""]",0.6
+23-133356-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-136191-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-135874-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-131419-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-136183-38 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-136183-42 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-137412-08 1,conforme,"[""insufficient rim contact""]",0.6
+23-124786-02 2,non_conforme,"[""low coverage""]",0.6
+23-131725-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-136551-17 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-136551-24 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-136600-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-139477-08 1,conforme,"[""insufficient rim contact""]",0.6
+23-139961-03 1,non_conforme,"[""insufficient rim contact""]",0.6
+23-139451-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-139498-70 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-107839-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-139044-31 1,non_conforme,"[""low coverage""]",0.6
+23-139860-01 1,conforme,"[""metrics within expected range""]",0.9
+23-136829-10 1,non_conforme,"[""insufficient rim contact""]",0.6
+23-136829-12 1,conforme,"[""insufficient rim contact""]",0.6
+23-141666-08 1,conforme,"[""insufficient rim contact""]",0.6
+23-128440-21 2,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-141641-01 1,conforme,"[""insufficient rim contact""]",0.6
+23-141685-08 1,conforme,"[""insufficient rim contact""]",0.6
+23-142463-25 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-141792-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-141824-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-142269-25 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-142269-55 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-143315-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-143392-16 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-142632-01 1,conforme,"[""metrics within expected range""]",0.9
+23-141107-18 1,non_conforme,"[""low coverage""]",0.6
+23-144137-17 1,conforme,"[""insufficient rim contact""]",0.6
+23-144251-16 1,conforme,"[""insufficient rim contact""]",0.6
+23-143440-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-144071-65 1,non_conforme,"[""insufficient rim contact""]",0.6
+23-144929-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-145396-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-145480-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-145517-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-145143-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-143116-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-144905-23 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-144910-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-145456-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-145456-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-146424-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-147826-55 1,conforme,"[""insufficient rim contact""]",0.6
+23-147848-26 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""fragmented"", ""weak compactness""]",0.9
+23-151452-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-151258-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-151258-14 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-151577-19 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-151800-01 1,conforme,"[""insufficient rim contact""]",0.6
+23-151800-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-151860-35 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-151874-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-153442-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-154735-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-154752-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-154752-15 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-151516-12 1,conforme,"[""insufficient rim contact""]",0.6
+23-154755-23 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-155569-08 1,non_conforme,"[""insufficient rim contact""]",0.6
+23-155557-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-155557-39 1,conforme,"[""insufficient rim contact""]",0.6
+23-156069-24 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-156187-13 1,conforme,"[""insufficient rim contact""]",0.6
+23-156803-04 1,conforme,"[""insufficient rim contact""]",0.6
+23-153951-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-158421-02 1,conforme,"[""insufficient rim contact""]",0.6
+23-158915-27 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-167313-01 1,non_conforme,"[""low coverage""]",0.6
+23-169628-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-171184-31 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-171184-39 1,conforme,"[""insufficient rim contact""]",0.6
+23-170748-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-171973-12 1,conforme,"[""insufficient rim contact""]",0.6
+23-171739-23 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-171470-13 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-172102-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-170757-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-172410-36 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-172981-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-172124-33 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-172128-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-174913-01 1,non_conforme,"[""low coverage""]",0.6
+23-175435-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-176371-34 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-178044-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-175585-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-175585-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-177388-38 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-176997-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-177434-55 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-176314-02 1,conforme,"[""insufficient rim contact""]",0.6
+23-177674-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-178238-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-178775-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-179044-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-177770-11 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-178883-21 1,conforme,"[""insufficient rim contact""]",0.6
+23-179104-22 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-179105-18 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-179087-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-179087-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-179695-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-180447-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-180363-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-180363-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-180833-23 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-181055-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-181291-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-180387-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-179110-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-181706-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-181707-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-181506-14 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-182662-07 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-003257-17 1,non_conforme,"[""low coverage""]",0.6
+24-002772-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-003145-20 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-003415-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-003536-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-003556-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-003590-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-003930-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-003545-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-003546-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+23-178484-01,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-181055-02-1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+23-182108-14 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-006448-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-006888-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-007144-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-007144-31 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-007945-03 1,conforme,"[""insufficient rim contact""]",0.6
+24-008064-38 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-008137-02 1,conforme,"[""insufficient rim contact""]",0.6
+24-009768-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-010686-36 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-010686-37 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-011345-15 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-009756-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-007083-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-011307-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-011302-01 1,non_conforme,"[""low coverage""]",0.6
+24-001239-08-2 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-011389-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-011476-14 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-011717-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-009788-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-011399-01 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-013219-08 1,conforme,"[""insufficient rim contact""]",0.6
+24-011448-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-012923-29 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-014489-01 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-013189-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-014613-11 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-017222-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-016533-51 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-015331-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-016529-32 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-017284-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-017465-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-017876-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-017387-43 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-017387-62 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-019209-17 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-019520-15 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-019594-20 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-019681-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-014065-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-017610-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-019362-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-021342-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-021410-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-021592-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-022451-32 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-022451-34 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-022654-02 1,conforme,"[""insufficient rim contact""]",0.6
+24-022217-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-017611-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-021544-48 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-020894-01 1,conforme,"[""insufficient rim contact""]",0.6
+24-024147-23 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-024476-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-024509-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-018954-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-025026-32 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-023044-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-016403-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-025352-24 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-026047-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-026219-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-026404-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-026284-15 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-026972-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-027726-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-027199-08 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-026953-22 1,conforme,"[""insufficient rim contact""]",0.6
+24-027357-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-028456-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-026904-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-019663-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-027632-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-028332-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-029444-27 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-030729-18 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-031239-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-030361-17 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-031897-40 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-032563-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-033236-14 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-033515-01 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-032415-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-033205-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-033205-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-036040-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-035740-32 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-035740-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-036750-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-036983-42 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-037298-13 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-038068-15 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-040387-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-040601-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-042233-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-042636-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-042188-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-042366-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-042658-37 1,conforme,"[""insufficient rim contact""]",0.6
+24-044628-02 1,conforme,"[""insufficient rim contact""]",0.6
+24-044628-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-044628-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-045279-44 1,non_conforme,"[""low coverage""]",0.6
+24-045755-19 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-046854-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-047160-09 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-047589-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-047991-13 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-048268-17 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-048339-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-048422-07 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-050111-03 1,conforme,"[""insufficient rim contact""]",0.6
+24-051245-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-051245-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-051305-11 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-051994-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-051289-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-052096-22 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-052476-02 1,conforme,"[""insufficient rim contact""]",0.6
+24-052004-35 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-052136-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-053378-26 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-053474-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-053342-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-055108-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-057125-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-057694-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-057544-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-059375-05 1,conforme,"[""insufficient rim contact""]",0.6
+24-059323-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-060093-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-060093-51 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-062321-03 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-062478-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-063036-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-063759-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-064404-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-064387-22 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-064548-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-062244-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-066343-03 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-066343-25 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-067081-21 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-066903-40 1,non_conforme,"[""low coverage""]",0.6
+24-067098-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-068413-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-067599-05 1,non_conforme,"[""low coverage""]",0.6
+24-068399-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-068636-23 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-061108-10 1,conforme,"[""insufficient rim contact""]",0.6
+24-068895-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-069087-25 1,conforme,"[""insufficient rim contact""]",0.6
+24-069537-12 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-069517-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-070015-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-069908-18 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-069207-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-070143-44 1,non_conforme,"[""low coverage""]",0.6
+24-070491-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-070610-14 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-068208-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-071944-23 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-072814-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-073328-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-073340-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-073371-11 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-073420-01 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-076920-07 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-077450-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-063502-16 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-076804-34 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-075697-14 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-075988-32 1,conforme,"[""insufficient rim contact""]",0.6
+24-079139-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-078972-23 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-079024-01 1,conforme,"[""insufficient rim contact""]",0.6
+24-080031-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-079511-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-079643-26 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-080289-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-080647-19 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-078825-26 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-080045-06 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-080397-24 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-079636-08 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-081441-02 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-081802-27 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-081802-07 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-082305-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-082452-10 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-082482-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-082980-05 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-082997-01 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-083507-03 1,non_conforme,"[""low coverage"", ""insufficient rim contact"", ""weak compactness""]",0.9
+24-083507-08 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-083544-02 1,non_conforme,"[""insufficient rim contact""]",0.6
+24-084208-04 1,non_conforme,"[""low coverage"", ""insufficient rim contact""]",0.9
+24-083706-14 1,non_conforme,"[""insufficient rim contact""]",0.6

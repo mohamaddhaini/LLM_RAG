@@ -1,0 +1,27 @@
+# Core numerics & image processing
+numpy
+opencv-python
+scikit-image
+pillow
+spectral
+matplotlib
+spectres
+
+# Azure dataset access
+azureml-core
+azureml-dataset-runtime
+
+# Embeddings and transformers
+sentence-transformers
+transformers
+torch>=2.0
+accelerate
+datasets
+sentencepiece
+pip install git+https://github.com/LLaVA-VL/LLaVA.git
+
+# Parameter-efficient fine-tuning
+peft
+bitsandbytes
+protobuf
+
