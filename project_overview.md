@@ -259,6 +259,40 @@ model so you can reason about the trade-offs between interpretable metrics vs di
 
 ---
 
+## Part 3 — Serving on AKS (API + Kubernetes)
+
+Once you trust the deciders, you can package them behind a small HTTP API and deploy to Azure Kubernetes
+Service. The `part3_aks/` folder contains everything you need:
+
+- `part3_aks/api_server.py`: a tiny FastAPI that shells out to the existing CLI deciders. It exposes
+  `GET /health` and `POST /decide`, where placeholders in `DECIDER_CMD` (`{metrics_json}`,
+  `{sample_name}`, `{image}`) are filled from the request body.
+- `part3_aks/startup_refresh.sh`: optional startup hook that uses your `.env` (Azure settings) to
+  mount/download data, regenerate Part‑1 metrics (`part1_text_llm/out/dataset_metrics.json`), rebuild
+  the RAG index (`part1_text_llm/rag_index`), and recompute multimodal assets
+  (`part2_multimodal/out/dataset_metrics.json`, images, manifest). Toggle with `RUN_REFRESH=true|false`.
+- `part3_aks/Dockerfile`: builds an image for the API and, by default, runs the refresh hook before
+  launching uvicorn.
+- `part3_aks/k8s/`: example manifests (namespace, configmap with `DECIDER_CMD` and refresh knobs,
+  ACR pull secret placeholder, deployment, service, optional HPA). Edit image names/resources and
+  apply with `kubectl`.
+
+Typical flow to serve fresh data:
+
+1. Ensure `.env` holds Azure dataset credentials/paths (ignored by git; template at repo root).
+2. Build/push the image to ACR; set `RUN_REFRESH=true` if you want the pod to regenerate metrics/index
+   on startup.
+3. Apply `part3_aks/k8s/*.yaml` (namespace → secret → configmap → deployment → service → optional HPA).
+4. Send requests to `POST /decide` with the relevant file paths. Examples:
+   - Model-only: `{ "metrics_json": "/app/part1_text_llm/out/dataset_metrics.json", "sample_name": "..." }`
+   - RAG: same as above but `DECIDER_CMD` points to `query_decider.py --index-dir part1_text_llm/rag_index`.
+   - Multimodal: include `image`: `{ "metrics_json": "/app/part2_multimodal/out/dataset_metrics.json", "sample_name": "...", "image": "/app/part2_multimodal/out/images/<file>.png" }`.
+
+Use the refresh hook when new batches arrive, or disable it and manage artifacts externally (mounted
+volumes/cronjobs). The API stays thin: Kubernetes runs the pod, and the CLI deciders do the heavy lifting.
+
+---
+
 ## Glossary Highlights
 
 - **Hyperspectral cube**: a 3D image where each pixel has spectral bands (wavelength samples) instead of RGB channels.

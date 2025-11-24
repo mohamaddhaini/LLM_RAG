@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bowlqa-decider
+  namespace: bowlqa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bowlqa-decider
+  template:
+    metadata:
+      labels:
+        app: bowlqa-decider
+    spec:
+      imagePullSecrets:
+        - name: acr-pull-secret
+      containers:
+        - name: decider
+          image: youracr.azurecr.io/bowlqa-decider:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DECIDER_CMD
+              valueFrom:
+                configMapKeyRef:
+                  name: bowlqa-decider-config
+                  key: DECIDER_CMD
+            - name: RUN_REFRESH
+              valueFrom:
+                configMapKeyRef:
+                  name: bowlqa-decider-config
+                  key: RUN_REFRESH
+            - name: SAMPLE_FRAC
+              valueFrom:
+                configMapKeyRef:
+                  name: bowlqa-decider-config
+                  key: SAMPLE_FRAC
+            - name: SEED
+              valueFrom:
+                configMapKeyRef:
+                  name: bowlqa-decider-config
+                  key: SEED
+            - name: INDEX_THRESHOLD
+              valueFrom:
+                configMapKeyRef:
+                  name: bowlqa-decider-config
+                  key: INDEX_THRESHOLD
+            # Mount any additional secrets as env vars here
+            # - name: SUBSCRIPTION_ID
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: bowlqa-secrets
+            #       key: SUBSCRIPTION_ID
+          envFrom:
+            # Optionally project a .env-style secret
+            # - secretRef:
+            #     name: bowlqa-env
+            []
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1"
+              memory: "2Gi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 15
+      # Uncomment tolerations/nodeSelector if you target GPU nodes
+      # nodeSelector:
+      #   agentpool: gpu
+      # tolerations:
+      #   - key: "sku"
+      #     operator: "Equal"
+      #     value: "gpu"
+      #     effect: "NoSchedule"

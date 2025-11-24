@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: bowlqa-decider
+  namespace: bowlqa
+spec:
+  selector:
+    app: bowlqa-decider
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
+
