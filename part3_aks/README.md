@@ -64,14 +64,33 @@ kubectl apply -f part3_aks/k8s/service.yaml
 kubectl apply -f part3_aks/k8s/hpa.yaml
 ```
 
-Port-forward for quick tests:
+### Updating DECIDER_CMD at runtime (ConfigMap file mount — recommended)
 
+You have applied the code + Deployment change to read DECIDER_CMD from a mounted file (env var `DECIDER_CMD_FILE` pointing at `/etc/bowlqa/DECIDER_CMD`). With this setup you can update the command without restarting pods.
+
+2) Create / update the ConfigMap from your local file (populates the file inside the container):
 ```bash
-kubectl -n bowlqa port-forward svc/bowlqa-decider 8080:80
-curl -X POST http://localhost:8080/decide \
-  -H "Content-Type: application/json" \
-  -d '{"metrics_json": "part1_text_llm/out/dataset_metrics.json", "sample_name": "23-123380-03 1"}'
+# Create or update the ConfigMap from a local DECIDER_CMD file
+kubectl -n bowlqa create configmap bowlqa-decider-config \
+  --from-file=DECIDER_CMD=./DECIDER_CMD \
+  --dry-run=client -o yaml | kubectl apply -f -
 ```
+
+3) Verify the file inside the running pod and confirm new requests use the updated command:
+```bash
+# Get a pod name
+POD=$(kubectl -n bowlqa get pods -l app=bowlqa-decider -o jsonpath='{.items[0].metadata.name}')
+
+# Inspect the mounted DECIDER_CMD file
+kubectl -n bowlqa exec "$POD" -- cat /etc/bowlqa/DECIDER_CMD
+
+# The API reads DECIDER_CMD_FILE per-request, so after updating the ConfigMap
+# new /decide requests will use the new command without restarting the pod.
+```
+
+Notes:
+- If you had instead used an env var for DECIDER_CMD, updating the ConfigMap would require a pod restart/rollout to take effect. With the mounted-file approach above, no restart is needed for new requests.
+- You can still override the command per-request if you enable the request-level `decider_cmd` field in the API payload.
 
 ## Selecting the Decider
 

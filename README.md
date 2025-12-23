@@ -97,6 +97,57 @@ LLaVA checkpoints also benefit from `accelerate` + `bitsandbytes` for memory eff
 
 ---
 
+## Part 3 — AKS Deployment (Metrics → LLM → JSON Verdict)
+
+This repo includes a minimal blueprint to containerize the deciders (Part 1/2) and run them on AKS via a tiny FastAPI wrapper.
+
+What’s in part3_aks/
+- part3_aks/api_server.py — FastAPI that shells out to existing CLI deciders.
+- part3_aks/Dockerfile + startup_refresh.sh — build/runtime helpers.
+- part3_aks/requirements-part3.txt — API deps.
+- part3_aks/k8s/ — example manifests (namespace, secret, configmap, deployment, service, hpa).
+- part3_aks/README.md — fuller instructions (see that file for details).
+
+Quick build & push
+```bash
+# from repo root
+export IMAGE_NAME=bowlqa-decider IMAGE_TAG=v0.1.0 ACR_NAME=youracr
+docker build -t $ACR_NAME.azurecr.io/$IMAGE_NAME:$IMAGE_TAG -f part3_aks/Dockerfile .
+docker push $ACR_NAME.azurecr.io/$IMAGE_NAME:$IMAGE_TAG
+```
+
+Apply manifests (example)
+```bash
+kubectl apply -f part3_aks/k8s/namespace.yaml
+kubectl apply -f part3_aks/k8s/secret-example.yaml   # or create your own docker-registry secret
+kubectl apply -f part3_aks/k8s/configmap.yaml
+kubectl apply -f part3_aks/k8s/deployment.yaml
+kubectl apply -f part3_aks/k8s/service.yaml
+# optional
+kubectl apply -f part3_aks/k8s/hpa.yaml
+```
+
+Runtime DECIDER_CMD updates (recommended)
+- The deployment mounts a ConfigMap file at /etc/bowlqa/DECIDER_CMD and api_server reads that file per-request.
+- To update the command without restarting pods, create/update the ConfigMap from a local file:
+```bash
+kubectl -n bowlqa create configmap bowlqa-decider-config \
+  --from-file=DECIDER_CMD=./DECIDER_CMD \
+  --dry-run=client -o yaml | kubectl apply -f -
+```
+- Verify the mounted file in a running pod:
+```bash
+POD=$(kubectl -n bowlqa get pods -l app=bowlqa-decider -o jsonpath='{.items[0].metadata.name}')
+kubectl -n bowlqa exec "$POD" -- cat /etc/bowlqa/DECIDER_CMD
+```
+New /decide requests will use the updated command immediately (no pod restart required).
+
+Notes
+- If you had used an env var for DECIDER_CMD, updating the ConfigMap would require a pod restart; the mounted-file approach avoids that.
+- See part3_aks/README.md for startup-refresh and env details.
+
+---
+
 ## Helpful References
 - `project_overview.md` — exhaustive explanation of every script, how they interconnect, and glossary entries (RAG, LoRA, QLoRA, etc.).
 - `accelerate_config.md` — how to configure the Hugging Face Accelerate launcher for single-GPU use.

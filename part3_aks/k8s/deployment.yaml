@@ -22,42 +22,16 @@ spec:
           ports:
             - containerPort: 8080
           env:
-            - name: DECIDER_CMD
-              valueFrom:
-                configMapKeyRef:
-                  name: bowlqa-decider-config
-                  key: DECIDER_CMD
-            - name: RUN_REFRESH
-              valueFrom:
-                configMapKeyRef:
-                  name: bowlqa-decider-config
-                  key: RUN_REFRESH
-            - name: SAMPLE_FRAC
-              valueFrom:
-                configMapKeyRef:
-                  name: bowlqa-decider-config
-                  key: SAMPLE_FRAC
-            - name: SEED
-              valueFrom:
-                configMapKeyRef:
-                  name: bowlqa-decider-config
-                  key: SEED
-            - name: INDEX_THRESHOLD
-              valueFrom:
-                configMapKeyRef:
-                  name: bowlqa-decider-config
-                  key: INDEX_THRESHOLD
-            # Mount any additional secrets as env vars here
-            # - name: SUBSCRIPTION_ID
-            #   valueFrom:
-            #     secretKeyRef:
-            #       name: bowlqa-secrets
-            #       key: SUBSCRIPTION_ID
-          envFrom:
-            # Optionally project a .env-style secret
-            # - secretRef:
-            #     name: bowlqa-env
-            []
+            - name: DECIDER_CMD_FILE
+              value: /etc/bowlqa/DECIDER_CMD
+          volumeMounts:
+            - name: bowlqa-config
+              mountPath: /etc/bowlqa
+              readOnly: true
+      volumes:
+        - name: bowlqa-config
+          configMap:
+            name: bowlqa-decider-config
           resources:
             requests:
               cpu: "500m"

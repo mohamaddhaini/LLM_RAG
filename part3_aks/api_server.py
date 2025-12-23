@@ -15,10 +15,25 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 
-DECIDER_CMD = os.getenv(
-    "DECIDER_CMD",
-    "python part1_text_llm/model_decider.py {metrics_json} --sample-name {sample_name} --model mistralai/Mistral-7B-Instruct-v0.3",
-)
+DEFAULT_DECIDER_CMD = "python part1_text_llm/model_decider.py {metrics_json} --sample-name {sample_name} --model mistralai/Mistral-7B-Instruct-v0.3"
+
+
+def get_decider_cmd_env() -> str:
+    # Prefer a mounted file (ConfigMap volume) for live updates; fallback to env var and default.
+    file_path = os.getenv("DECIDER_CMD_FILE")
+    if file_path:
+        try:
+            from pathlib import Path
+
+            p = Path(file_path)
+            if p.is_file():
+                return p.read_text().strip()
+        except Exception:
+            pass
+    return os.getenv("DECIDER_CMD", DEFAULT_DECIDER_CMD)
+
+
+DECIDER_CMD = get_decider_cmd_env()
 
 
 class DecideRequest(BaseModel):
