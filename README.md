@@ -53,7 +53,7 @@ This repo now includes a light active-learning loop for Part 1. Steps:
 - Score uncertainty and export top-N uncertain samples:
 
 ```bash
-python part1_text_llm/uncertainty_scoring.py --metrics_json part1_text_llm/out/dataset_metrics.json --top_n 200 --out_jsonl part1_text_llm/out/uncertain_samples.jsonl
+python uncertainty_scoring.py --metrics_json out/dataset_metrics.json --top_n 200 --out_jsonl out/uncertain_samples.jsonl
 ```
 
 - Annotate the exported JSONL (one JSON per line) using your labeling tool or a small UI. Each annotation line should include at least `sample_name` and `verdict` (optional: `reasons`, `confidence`, `annotator`).
@@ -61,7 +61,7 @@ python part1_text_llm/uncertainty_scoring.py --metrics_json part1_text_llm/out/d
 - Append human annotations into the labels CSV and audit logs:
 
 ```bash
-python part1_text_llm/label_dataset.py part1_text_llm/out/dataset_metrics.json --out_csv part1_text_llm/out/labels.csv --append_jsonl part1_text_llm/out/annotated_uncertainty.jsonl --logs-dir part1_text_llm/logs
+python label_dataset.py out/dataset_metrics.json --out_csv out/labels.csv --append_jsonl out/annotated_uncertainty.jsonl --logs-dir logs
 ```
 
 - Merge and retrain automatically (generate training pairs + finetune):

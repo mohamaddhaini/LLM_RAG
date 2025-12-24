@@ -205,6 +205,41 @@ The `generate_training_pairs.py`, `finetune_qlora.py`, and `evaluate_pipeline.py
 
 ---
 
+## Active Learning (Part 1)
+
+This project includes a lightweight active-learning loop for the Part 1 (metrics → text LLM) flow. The goal is to surface the most uncertain samples, collect human annotations, and incorporate them into subsequent training rounds so the model improves where it is weakest.
+
+Workflow summary:
+- Score model uncertainty on the metrics dataset (`uncertainty_scoring.py`).
+- Export the top‑N uncertain samples to a JSONL (`sample_name` + metrics + optional context).
+- Annotate that JSONL with human labels (at minimum: `sample_name` and `verdict`; optionally `reasons`, `confidence`, `annotator`).
+- Append annotations into the labels CSV and audit logs (`label_dataset.py --append_jsonl`), merge labels, regenerate SFT pairs (`generate_training_pairs.py`), and retrain the LoRA adapter (`retrain_active.py`).
+
+Typical commands:
+
+```bash
+# 1) score uncertainty and export top uncertain samples
+python part1_text_llm/uncertainty_scoring.py --metrics_json part1_text_llm/out/dataset_metrics.json --top_n 200 --out_jsonl part1_text_llm/out/uncertain_samples.jsonl
+
+# 2) annotate the exported JSONL with your labeling tool / UI (one JSON per line)
+
+# 3) append human annotations to labels and logs
+python part1_text_llm/label_dataset.py part1_text_llm/out/dataset_metrics.json \
+  --out_csv part1_text_llm/out/labels.csv \
+  --append_jsonl part1_text_llm/out/annotated_uncertainty.jsonl \
+  --logs-dir part1_text_llm/logs
+
+# 4) retrain (merge labels, generate pairs, finetune). Use --dry_run to preview.
+python part1_text_llm/retrain_active.py --metrics_json part1_text_llm/out/dataset_metrics.json --labels_csv part1_text_llm/out/labels.csv --new_annotations part1_text_llm/out/annotated_uncertainty.jsonl
+```
+
+Notes:
+- Human corrections are recorded in `part1_text_llm/logs/corrections.jsonl` and `part1_text_llm/logs/corrections.log` for audit and reproducibility.
+- Use `--dry_run` on `retrain_active.py` to preview the merge/retraining steps without executing expensive training.
+
+
+---
+
 ## Minimal Run Orders
 
 ### RAG Mode

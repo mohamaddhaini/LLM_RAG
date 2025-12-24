@@ -8,8 +8,7 @@ import argparse
 import json
 from pathlib import Path
 from typing import Dict, Any, Optional
-
-from part1_text_llm import label_dataset
+import label_dataset
 
 
 def load_predictions(path: Path) -> Dict[str, Dict[str, Any]]:
