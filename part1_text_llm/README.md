@@ -1,4 +1,3 @@
-````markdown
 # Part 1 — Metrics → Text LLM (Quickstart)
 
 This folder contains the scripts and helpers to extract interpretable metrics from hyperspectral
@@ -58,5 +57,3 @@ Dependencies
 ```
 pip install -r ../requirements.txt
 ```
-
-````
