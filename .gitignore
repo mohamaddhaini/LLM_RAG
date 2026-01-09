@@ -69,3 +69,4 @@ __azurite_db*__.json
 /part1_text_llm/lora_bowlqa
 /part2_multimodal/out/images/
 /part2_multimodal/dataset_multimodal.jsonl
+pytellux/

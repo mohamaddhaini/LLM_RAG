@@ -4,8 +4,12 @@ metadata:
   name: bowlqa-decider-config
   namespace: bowlqa
 data:
-  DECIDER_CMD: "python part1_text_llm/model_decider.py {metrics_json} --sample-name {sample_name} --model mistralai/Mistral-7B-Instruct-v0.3"
-  RUN_REFRESH: "true"
+  DECIDER_CMD: >-
+    python part1_text_llm/query_decider.py {metrics_json}
+    --sample-name "{sample_name}"
+    --index-dir part1_text_llm/rag_index
+  RUN_REFRESH: "false"
   SAMPLE_FRAC: "0.02"
   SEED: "0"
   INDEX_THRESHOLD: "4.5"
+

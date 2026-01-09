@@ -136,11 +136,12 @@ What’s in part3_aks/
 - part3_aks/requirements-part3.txt — API deps.
 - part3_aks/k8s/ — example manifests (namespace, secret, configmap, deployment, service, hpa).
 - part3_aks/README.md — fuller instructions (see that file for details).
+ - part3_aks/DECIDER_CMD — mounted config map template (per-request read) plus DECIDER_TIMEOUT_SECONDS env var for safety.
 
 Quick build & push
 ```bash
 # from repo root
-export IMAGE_NAME=bowlqa-decider IMAGE_TAG=v0.1.0 ACR_NAME=youracr
+export IMAGE_NAME=bowlqa-decider IMAGE_TAG=v0.1.1 ACR_NAME=stocksacr
 docker build -t $ACR_NAME.azurecr.io/$IMAGE_NAME:$IMAGE_TAG -f part3_aks/Dockerfile .
 docker push $ACR_NAME.azurecr.io/$IMAGE_NAME:$IMAGE_TAG
 ```
@@ -170,6 +171,14 @@ POD=$(kubectl -n bowlqa get pods -l app=bowlqa-decider -o jsonpath='{.items[0].m
 kubectl -n bowlqa exec "$POD" -- cat /etc/bowlqa/DECIDER_CMD
 ```
 New /decide requests will use the updated command immediately (no pod restart required).
+
+Additional tips
+- GPU node pool setup: run `az aks nodepool add --cluster-name <cluster> --name gpupool --node-vm-size Standard_NC4as_T4_v3 --node-count 1 --aks-custom-headers EnableNvidiaDriver=True --labels gpu=true` and install the NVIDIA device plugin so `nvidia.com/gpu` resources are available. Taint/toleration or nodeSelector (`gpu=true`) should align with the deployment sample.
+- Deployment resources: ensure `deployment.yaml` requests/limits `nvidia.com/gpu: "1"`, sets `nodeSelector: gpu: "true"`, and injects `DECIDER_TIMEOUT_SECONDS=1200` for longer-running decisions.
+- Observability: `kubectl -n bowlqa describe pod <pod>` and `kubectl -n bowlqa logs -f deploy/bowlqa-decider` now surface `[decide] starting cmd...`/`finished rc=0`. Use `kubectl -n bowlqa exec <pod> -- python3 -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"` to confirm the pod sees a GPU and that the CUDA-enabled torch wheel is working. Also monitor `kubectl -n bowlqa get events` and add Azure Monitor/Prometheus annotations if you need scraping/alerts.
+- First-call latency: the HF shard download + bitsandbytes quantized load can take 30–120s, so require client timeouts (`curl --max-time 120`) or raise `DECIDER_TIMEOUT_SECONDS` when you need longer decisions.
+- Verification: port-forward the pod or service and run the `/decide` curl from inside the cluster to reproduce the JSON verdict (see `part3_aks/README.md` for the `curl --max-time 120` sample). Keep an eye on readiness/liveness probe status while you exercise `/decide`.
+- Security/safety: protect `/decide` with auth/rate limits, request size limits, and allowlists before exposing the service.
 
 Notes
 - If you had used an env var for DECIDER_CMD, updating the ConfigMap would require a pod restart; the mounted-file approach avoids that.

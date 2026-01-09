@@ -13,49 +13,49 @@ spec:
       labels:
         app: bowlqa-decider
     spec:
-      imagePullSecrets:
-        - name: acr-pull-secret
+      nodeSelector:
+        gpu: "true"
       containers:
-        - name: decider
-          image: youracr.azurecr.io/bowlqa-decider:v0.1.0
-          imagePullPolicy: IfNotPresent
+        - name: bowlqa-decider
+          image: stocksacr.azurecr.io/bowlqa-decider:v0.1.1
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
-          env:
-            - name: DECIDER_CMD_FILE
-              value: /etc/bowlqa/DECIDER_CMD
           volumeMounts:
-            - name: bowlqa-config
+            - name: decider-cfg
               mountPath: /etc/bowlqa
-              readOnly: true
-      volumes:
-        - name: bowlqa-config
-          configMap:
-            name: bowlqa-decider-config
-          resources:
-            requests:
-              cpu: "500m"
-              memory: "1Gi"
-            limits:
-              cpu: "1"
-              memory: "2Gi"
           livenessProbe:
             httpGet:
               path: /health
               port: 8080
             initialDelaySeconds: 10
-            periodSeconds: 30
+            periodSeconds: 10
           readinessProbe:
             httpGet:
               path: /health
               port: 8080
             initialDelaySeconds: 5
-            periodSeconds: 15
-      # Uncomment tolerations/nodeSelector if you target GPU nodes
-      # nodeSelector:
-      #   agentpool: gpu
-      # tolerations:
-      #   - key: "sku"
-      #     operator: "Equal"
-      #     value: "gpu"
-      #     effect: "NoSchedule"
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "2000m"
+              memory: "16Gi"
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "3000m"
+              memory: "32Gi"
+              nvidia.com/gpu: "1"
+          envFrom:
+            - configMapRef:
+                name: bowlqa-decider-config
+            - secretRef:
+                name: bowlqa-azure-sp
+          env:
+            - name: DECIDER_CMD_FILE
+              value: /etc/bowlqa/DECIDER_CMD
+            - name: DECIDER_TIMEOUT_SECONDS
+              value: "1200"
+      volumes:
+        - name: decider-cfg
+          configMap:
+            name: bowlqa-decider-config

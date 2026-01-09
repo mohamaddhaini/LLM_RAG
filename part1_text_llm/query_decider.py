@@ -14,8 +14,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+import torch
 from sentence_transformers import SentenceTransformer
-from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, pipeline
 
 try:
     from peft import PeftModel  # type: ignore
@@ -142,10 +143,25 @@ def build_generator(model_name: str, lora_dir: Optional[str]):
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
 
+    if not torch.cuda.is_available():
+        raise RuntimeError(
+            "CUDA is not available in this environment. "
+            "This decider loads Mistral in 4-bit via bitsandbytes and requires an NVIDIA GPU. "
+            "On AKS, ensure the pod requests 'nvidia.com/gpu: 1', the NVIDIA device plugin is installed, "
+            "and the container uses a CUDA-enabled PyTorch build."
+        )
+
+    quant_cfg = BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_compute_dtype=torch.float16,
+        bnb_4bit_use_double_quant=True,
+        bnb_4bit_quant_type="nf4",
+    )
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
-        load_in_4bit=True,
         device_map="auto",
+        torch_dtype=torch.float16,
+        quantization_config=quant_cfg,
     )
     if lora_dir:
         if PeftModel is None:
@@ -241,3 +257,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

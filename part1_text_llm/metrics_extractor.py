@@ -37,10 +37,10 @@ import math
 import os
 import random
 import sys
+from pathlib import Path
 from contextlib import contextmanager
 from dataclasses import dataclass, asdict
 from datetime import datetime
-from pathlib import Path
 from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -108,26 +108,60 @@ class Metrics:
     edge_contact_ratio: float
 
 
-def locate_user_root(target_name: str = "mohamad.dhaini") -> Path:
+def locate_user_root(target_name="mohamad.dhaini"):
+    """Best-effort locator for the project root.
+
+    Historically this code lived under a user directory (e.g. .../Users/<name>/...) and the
+    extractor used that to add local helper packages to sys.path.
+
+    In containers (AKS) and CI the checkout path is often different, so we provide:
+    - an env override (USER_ROOT_OVERRIDE)
+    - a robust fallback to the repository root (REPO_ROOT)
+    - a last-resort fallback to /app (common container working dir)
     """
-    Walk up from the script directory to find the user root folder.
-    """
-    for parent in SCRIPT_DIR.parents:
+
+    override = os.environ.get("USER_ROOT_OVERRIDE")
+    if override:
+        return Path(override)
+    p = Path(__file__).resolve()
+    for parent in p.parents:
         if parent.name == target_name:
             return parent
-    if SCRIPT_DIR.name == target_name:
-        return SCRIPT_DIR
-    raise RuntimeError(f"Could not locate parent directory named '{target_name}'.")
+
+    # Prefer the actual repo root (works for local runs and containers).
+    if REPO_ROOT.exists():
+        return REPO_ROOT
+
+    # Last resort: /app when running in container.
+    app_path = Path("/app")
+    if app_path.exists():
+        return app_path
+
+    raise RuntimeError(f"Could not locate a usable project root (looked for '{target_name}', REPO_ROOT, /app).")
 
 
 def ensure_modules_on_path() -> Path:
+    """Ensure local packages are importable.
+
+    Primary goal: allow `import pytellux`.
+
+    - If `pytellux/` exists at the repo root, adding REPO_ROOT to sys.path is sufficient.
+      (This is already done at module import time above.)
+    - Older setups also had a sibling `modules/` directory; if present, add it, but do not
+      hard-fail when it is missing.
     """
-    Ensure the custom modules directory is available on sys.path so we can import pytellux modules.
-    """
+
     user_root = locate_user_root()
+
+    # Back-compat: support an optional "modules" directory.
     modules_dir = user_root / "modules"
     if modules_dir.is_dir() and str(modules_dir) not in sys.path:
         sys.path.insert(0, str(modules_dir))
+
+    # Ensure repo root is on path (defensive; should already be true).
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+
     return modules_dir
 
 
@@ -316,7 +350,27 @@ def build_provenance(index_threshold: float) -> Dict[str, object]:
     }
 
 
-def load_hyperspectral_cubes(sample_fraction: float, seed: int) -> Tuple[List[str], List[np.ndarray], Optional[np.ndarray], List[str]]:
+def get_azureml_auth():
+    """
+    Prefer non-interactive auth in containers/AKS.
+    If AZURE_TENANT_ID / AZURE_CLIENT_ID / AZURE_CLIENT_SECRET are set, use SP auth.
+    Otherwise return None and let azureml-core try default mechanisms (local dev).
+    """
+    tenant_id = os.environ.get("AZURE_TENANT_ID")
+    client_id = os.environ.get("AZURE_CLIENT_ID")
+    client_secret = os.environ.get("AZURE_CLIENT_SECRET")
+
+    if tenant_id and client_id and client_secret:
+        from azureml.core.authentication import ServicePrincipalAuthentication
+        return ServicePrincipalAuthentication(
+            tenant_id=tenant_id,
+            service_principal_id=client_id,
+            service_principal_password=client_secret,
+        )
+    return None
+
+
+def load_hyperspectral_cubes(sample_fraction: float, seed: int):
     """
     Mount the Azure dataset, load a subset of hyperspectral cubes, and return the associated sample names.
     """
@@ -326,9 +380,20 @@ def load_hyperspectral_cubes(sample_fraction: float, seed: int) -> Tuple[List[st
     from pytellux.database.database_management import TDB
     from pytellux.database.names import Col, SAMPLE_TABLE
 
-    workspace = Workspace(subscription_id=SUBSCRIPTION_ID,
-                          resource_group=RESOURCE_GROUP,
-                          workspace_name=WORKSPACE_NAME)
+    auth = get_azureml_auth()
+    if auth is not None:
+        workspace = Workspace(
+            subscription_id=SUBSCRIPTION_ID,
+            resource_group=RESOURCE_GROUP,
+            workspace_name=WORKSPACE_NAME,
+            auth=auth,
+        )
+    else:
+        workspace = Workspace(
+            subscription_id=SUBSCRIPTION_ID,
+            resource_group=RESOURCE_GROUP,
+            workspace_name=WORKSPACE_NAME,
+        )
     datastore = Datastore.get(workspace, DATASTORE_NAME)
     dataset = Dataset.File.from_files(path=(datastore, DATASET_PATH))
 
@@ -486,6 +551,17 @@ def main():
 
     print(json.dumps(summary, indent=2))
 
+
+# ensure local pytellux (inside repo) is importable; allow override via PYTELLUX_PATH
+_pytellux_override = os.environ.get("PYTELLUX_PATH")
+if _pytellux_override:
+    _pytellux_path = Path(_pytellux_override)
+else:
+    # metrics_extractor.py is in part1_text_llm/ — repo root is parents[1]
+    _pytellux_path = Path(__file__).resolve().parents[1] / "pytellux"
+
+if _pytellux_path.exists():
+    sys.path.insert(0, str(_pytellux_path.resolve()))
 
 if __name__ == "__main__":
     main()

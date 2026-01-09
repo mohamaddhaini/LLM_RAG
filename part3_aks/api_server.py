@@ -33,7 +33,11 @@ def get_decider_cmd_env() -> str:
     return os.getenv("DECIDER_CMD", DEFAULT_DECIDER_CMD)
 
 
-DECIDER_CMD = get_decider_cmd_env()
+def get_decider_timeout_seconds() -> int:
+    try:
+        return int(os.getenv("DECIDER_TIMEOUT_SECONDS", "1200"))
+    except Exception:
+        return 1200
 
 
 class DecideRequest(BaseModel):
@@ -59,7 +63,8 @@ def health() -> Dict[str, str]:
 
 
 def build_command(payload: DecideRequest) -> str:
-    cmd = DECIDER_CMD.format(
+    cmd_template = get_decider_cmd_env()
+    cmd = cmd_template.format(
         metrics_json=payload.metrics_json,
         sample_name=payload.sample_name or "",
         image=payload.image or "",
@@ -73,15 +78,28 @@ def build_command(payload: DecideRequest) -> str:
 def decide(req: DecideRequest) -> DecideResponse:
     cmd = build_command(req)
     try:
+        timeout_s = get_decider_timeout_seconds()
+        print(f"[decide] starting cmd (timeout={timeout_s}s): {cmd}", flush=True)
         proc = subprocess.run(
             cmd,
             shell=True,
             check=False,
             text=True,
             capture_output=True,
+            timeout=timeout_s,
             cwd=str(Path(__file__).resolve().parent.parent),
         )
     except Exception as exc:  # noqa: BLE001
+        if isinstance(exc, subprocess.TimeoutExpired):
+            raise HTTPException(
+                status_code=504,
+                detail={
+                    "command": cmd,
+                    "error": f"Decider timed out after {get_decider_timeout_seconds()}s",
+                    "stdout": getattr(exc, "stdout", "") or "",
+                    "stderr": getattr(exc, "stderr", "") or "",
+                },
+            ) from exc
         raise HTTPException(status_code=500, detail=f"Failed to run decider: {exc}") from exc
 
     if proc.returncode != 0:
@@ -95,6 +113,7 @@ def decide(req: DecideRequest) -> DecideResponse:
             },
         )
 
+    print(f"[decide] finished rc={proc.returncode}", flush=True)
     return DecideResponse(command=cmd, returncode=proc.returncode, stdout=proc.stdout, stderr=proc.stderr)
 
 

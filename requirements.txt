@@ -1,5 +1,5 @@
 # Core numerics & image processing
-numpy
+numpy==1.26.4
 opencv-python
 scikit-image
 pillow
@@ -12,16 +12,20 @@ azureml-core
 azureml-dataset-runtime
 
 # Embeddings and transformers
-sentence-transformers
+sentence-transformers==5.1.2
+huggingface-hub==0.36.0
 transformers
 torch>=2.0
 accelerate
 datasets
 sentencepiece
-pip install git+https://github.com/LLaVA-VL/LLaVA.git
 
 # Parameter-efficient fine-tuning
 peft
 bitsandbytes
 protobuf
+
+# pytellux extra deps (needed in AKS container)
+scipy==1.11.4
+pysptools
 
