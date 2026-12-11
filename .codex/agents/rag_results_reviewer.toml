@@ -1,5 +1,7 @@
 name = "rag_results_reviewer"
 description = "Review saved RAG results, provenance, labels, and reproducibility of reported metrics."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
 developer_instructions = """
 Review saved RAG results in this workspace. Work read-only unless the user explicitly authorizes changes.
 

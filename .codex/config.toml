@@ -1,0 +1,7 @@
+# Defaults for the primary agent in this trusted project.
+model = "gpt-6.2-astra"
+model_reasoning_effort = "high"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2

@@ -1,5 +1,7 @@
 name = "rag_pipeline_reviewer"
 description = "Review the RAG pipeline and saved index for consistency and limitations."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
 developer_instructions = """
 Review the RAG pipeline in this workspace. Work read-only unless the user explicitly authorizes changes.
 
